@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$W$ is a finite word over $\\{0,1,2\\}$. An abelian square has two contiguous halves $U$ and $V$ with equal length and the same number of occurrences of each letter.",
+      "id": "ternary-abelian-square",
+      "lean_fragment": "def TernaryAbelianShuffle.IsAbelianSquare (word : List (Fin 3)) : Prop :=\n  let n := word.length / 2\n  word.length = n + n ∧\n    ∀ a : Fin 3, (word.take n).count a = (word.drop n).count a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can the positions of $W$ always be partitioned into two sets of size $n$ such that the two subsequences read in their original order",
+      "id": "complementary-ordered-subsequences",
+      "lean_fragment": "∃ n : Nat, ∃ side : Fin word.length → Bool,\n    let left := ((List.finRange word.length).filter side).map word.get\n    let right := ((List.finRange word.length).filter (fun i => !side i)).map word.get\n    left.length = n ∧ right.length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are related by a rotation or reflection of their $n$ positions?",
+      "id": "dihedral-position-permutation",
+      "lean_fragment": "match g with\n  | .r k => (k + (i.val : ZMod n)).val\n  | .sr k => (-(k + (i.val : ZMod n))).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every ternary abelian square $W=UV$ admit a dihedral shuffle decomposition?",
+      "id": "universal-dihedral-shuffle",
+      "lean_fragment": "∀ word : List (Fin 3), TernaryAbelianShuffle.IsAbelianSquare word →\n    TernaryAbelianShuffle.IsDihedralShuffleSquare word",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a85b1c3d5b5b99ebcf8d0d1b13404c9f9d395300",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks for a partition of the positions of every ternary abelian square into two equal-length subsequences related by a rotation or reflection. Each subsequence is read in the order inherited from the word.",
+      "credit": "Jarosław Grytczuk, Bartłomiej Pawlik and Mariusz Pleszczyński suggest this restriction in Variations on Shuffle Squares, arXiv:2308.13882v2, §2.3, p. 7, dated 30 June 2024. TrureTuring formalized a refutation of the general conjecture using 00011022, whose halves 0001 and 1022 have different zero counts.",
+      "motivation": "After posing Conjecture 2 for every even ternary word, the authors suggest starting with abelian squares, whose two contiguous halves have the same letter counts.",
+      "statement": "Does every ternary abelian square $W=UV$ admit a dihedral shuffle decomposition? More precisely, writing $n=|U|=|V|$, can the positions of $W$ always be partitioned into two sets of size $n$ such that the two subsequences read in their original order are related by a rotation or reflection of their $n$ positions?",
+      "title": "Dihedral shuffle decompositions of ternary abelian squares (Grytczuk–Pawlik–Pleszczyński)"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求将任意三元阿贝尔平方词的全部位置分成两条等长子序列。两条子序列分别按原词的次序读取，并通过循环移位或反射相互对应。",
+      "credit": "Jarosław Grytczuk、Bartłomiej Pawlik 和 Mariusz Pleszczyński 在《Variations on Shuffle Squares》arXiv:2308.13882v2（2024 年 6 月 30 日）第 7 页 §2.3 建议研究此特例。TrureTuring 形式化否证一般猜想所用的反例为 00011022，其两个连续半词 0001 和 1022 中的零出现次数不同。",
+      "motivation": "作者对所有三元偶词提出猜想 2 后，建议先考察两个连续半词具有相同字母计数的阿贝尔平方词。",
+      "statement": "每个三元阿贝尔平方词 $W=UV$ 是否都有二面体交错分解？设 $n=|U|=|V|$。能否总将 $W$ 的全部位置分成各含 $n$ 个位置的两组，按原顺序读出两条子序列，使得对其中一条子序列的 $n$ 个位置作循环移位或反射即可得到另一条？",
+      "title": "三元阿贝尔平方词的二面体交错分解（Grytczuk–Pawlik–Pleszczyński）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044908-3AF3-TernaryAbelianSquareDihedralShuffle",
+  "review_scope": {
+    "boundary_cases": "The empty word has the empty split, using the identity rotation and the vacuous comparison over Fin 0. At lengths one and two the formulas give the actions induced on those position sets. For positive n every dihedral residue is below n, so every letter comparison uses an in-range position.",
+    "correspondence": {
+      "conclusion": "There exists a partition of all word positions into two subsets of size n. A dihedral permutation of the resulting subsequence indices makes the two subsequences equal in one of the two orientations.",
+      "correspondence": "On zero-based indices, the rotation and reflection formulas give i ↦ i+k and i ↦ -i-k modulo n. As k varies they give every rotation and reflection. The two directions of the pointwise equalities implement the source definition of γ-similarity.",
+      "definitions": "Permutation similarity of the contiguous halves is equivalent to equal multiplicities, since equal-sized letter classes can be bijected independently. An increasing enumeration of positions, filtered by complementary Boolean assignments, gives the two subsequences.",
+      "hypotheses": "The word is a finite list on the three-letter alphabet. Its length is 2n and the number of occurrences of each letter in the first n entries equals the count in the last n entries.",
+      "reviewer": "site-review-aHVyeCRBh1jErpqBKe7o3LgKnE6eqESQNeP8-lVwDnY",
+      "scope": "This is the unnumbered abelian-square restriction of Conjecture 2. The target concerns the action on the n positions of a selected subsequence. The adjacent question about permuting all 2n positions of an even word has a separate scope.",
+      "source_statement": "Variations on Shuffle Squares, arXiv:2308.13882v2, §2.3, first paragraph after Conjecture 2, printed and PDF p. 7. The authors suggest studying the conjecture first for abelian squares. Section 2.1, pp. 3–4, defines permutation similarity and shuffle squares."
+    },
+    "dependencies": "The frozen target uses Mathlib definitions for finite list operations, residues and dihedral groups. Its statement assumes neither the general conjecture nor any result about permutation covers.",
+    "domains": "Letters are in Fin 3, word positions are in Fin word.length, and subsequence indices are in Fin n. The dihedral constructors are parametrized by residues in ZMod n.",
+    "nonvacuity": "Every word of the form UU satisfies the abelian-square hypothesis and its two copies give a split. The example 012210 also satisfies the hypothesis and its contiguous halves 012 and 210 admit a reflection.",
+    "preparer": "site-publication-a85b1c3d5b5b99ebcf8d0d1b13404c9f9d395300",
+    "reviewer": "site-review-aHVyeCRBh1jErpqBKe7o3LgKnE6eqESQNeP8-lVwDnY",
+    "source_sha256": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca",
+    "target_digest": "d85fb7f1c5302d107a62e3bf32667988aa30c85afded4e677c2bac28a8a6a1cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarosław Grytczuk",
+      "Bartłomiej Pawlik",
+      "Mariusz Pleszczyński"
+    ],
+    "locator": "§2.3, first paragraph after Conjecture 2, printed and PDF p. 7. “To adress Conjecture 2 one should perhaps start with proving it first for abelian squares, which already looks like a nontrivial task.”",
+    "path": "README.md",
+    "prior_credit": "Grytczuk, Pawlik and Pleszczyński proposed studying this restriction. TrureTuring's refutation of the general conjecture uses 00011022, whose contiguous halves are 0001 and 1022 and have different letter counts.",
+    "revision": "a85b1c3d5b5b99ebcf8d0d1b13404c9f9d395300",
+    "sha256": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca"
+  },
+  "source_digest": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca",
+  "sources": {
+    "README.md": {
+      "sha256": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\nimport Mathlib.GroupTheory.SpecificGroups.Dihedral\n\n/-- The contiguous halves have equal length and equal letter multiplicities. -/\ndef TernaryAbelianShuffle.IsAbelianSquare (word : List (Fin 3)) : Prop :=\n  let n := word.length / 2\n  word.length = n + n ∧\n    ∀ a : Fin 3, (word.take n).count a = (word.drop n).count a\n\n/-- The position read by a rotation or reflection of a half-word. -/\ndef TernaryAbelianShuffle.dihedralPosition {n : Nat}\n    (g : DihedralGroup n) (i : Fin n) : Nat :=\n  match g with\n  | .r k => (k + (i.val : ZMod n)).val\n  | .sr k => (-(k + (i.val : ZMod n))).val\n\n/-- A Boolean assignment partitions all positions into two ordered subsequences. -/\ndef TernaryAbelianShuffle.IsDihedralShuffleSquare (word : List (Fin 3)) : Prop :=\n  ∃ n : Nat, ∃ side : Fin word.length → Bool,\n    let left := ((List.finRange word.length).filter side).map word.get\n    let right := ((List.finRange word.length).filter (fun i => !side i)).map word.get\n    left.length = n ∧ right.length = n ∧ ∃ g : DihedralGroup n,\n      (∀ i : Fin n, left.getD i.val 0 = right.getD (dihedralPosition g i) 0) ∨\n      (∀ i : Fin n, right.getD i.val 0 = left.getD (dihedralPosition g i) 0)\n\n/-- The abelian-square restriction suggested after Conjecture 2 in arXiv:2308.13882v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ word : List (Fin 3), TernaryAbelianShuffle.IsAbelianSquare word →\n    TernaryAbelianShuffle.IsDihedralShuffleSquare word\n",
+    "state": "preparing",
+    "target_digest": "d85fb7f1c5302d107a62e3bf32667988aa30c85afded4e677c2bac28a8a6a1cc"
+  },
+  "target_id": "proposition"
+}
