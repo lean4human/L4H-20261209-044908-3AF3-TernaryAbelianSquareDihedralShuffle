@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A letter may occur zero times. Both halves of the empty word have length and counts zero.",
+      "clause": "ternary-abelian-square",
+      "conclusion": "Matching each letter class bijectively yields the position permutation in the source definition.",
+      "definitions": "With n equal to the natural quotient of the length by two, take n and drop n select the contiguous halves.",
+      "dependencies": "The predicate uses finite list length, take, drop and letter counts.",
+      "hypotheses": "The explicit length equality enforces even length before the count equality is used.",
+      "nonvacuity": "The identical halves of UU have matching counts for every finite ternary word U.",
+      "quantifiers": "The multiplicity equality is required for every one of the three letters.",
+      "scope_and_credit": "This is the abelian-square condition defined by Grytczuk, Pawlik and Pleszczyński on p. 7 of v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero, the two filters produce empty lists and their common length is zero.",
+      "clause": "complementary-ordered-subsequences",
+      "conclusion": "Each index occurs exactly once across the two selected subsequences, and their equal lengths make each half the total length.",
+      "definitions": "The two filters retain exactly the true and false positions, in the increasing order of finRange.",
+      "dependencies": "Mapping List.get over filtered indices reads existing letters at positions in the original word.",
+      "hypotheses": "The input is a single finite ternary word and the Boolean assignment ranges over all its positions.",
+      "nonvacuity": "A partition into contiguous halves is represented by assigning the positions before the midpoint to the first side.",
+      "quantifiers": "There is one Boolean assignment of every input position, with a common length for both sides.",
+      "scope_and_credit": "Section 2.1, pp. 3–4 defines a shuffle split by subsequences, which may use noncontiguous positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero, the identity gives a vacuous match. For n equal to one or two, the formulas give the induced symmetries.",
+      "clause": "dihedral-position-permutation",
+      "conclusion": "The pointwise comparisons give one sequence as the chosen positional permutation of the other, in either orientation.",
+      "definitions": "The constructors yield all modular rotations i+k and reflections -i-k of the n-element position set.",
+      "dependencies": "ZMod residues give bounded images at positive n and Fin n supplies the in-range comparison indices.",
+      "hypotheses": "Both readout lists have length n. For a comparison index in Fin n, the dihedral residue lies below n.",
+      "nonvacuity": "At length three, reflection i ↦ 2-i maps the index order of 210 to 012.",
+      "quantifiers": "One dihedral element is chosen for the split and one chosen orientation is imposed at every index in Fin n.",
+      "scope_and_credit": "Page 7 uses the symmetries of a regular polygon acting on the positions of the two length-n subsequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit empty-word convention is witnessed by the identity rotation and two empty subsequences.",
+      "clause": "universal-dihedral-shuffle",
+      "conclusion": "A positive result would establish exactly the abelian-square case suggested in the paper.",
+      "definitions": "The implication connects the verified midpoint condition to the existential split and match.",
+      "dependencies": "The fixed upstream refutation of the general conjecture uses 00011022, whose midpoint halves have different counts.",
+      "hypotheses": "The abelian-square predicate is the sole hypothesis of the implication.",
+      "nonvacuity": "The word 012210 meets the hypothesis and exhibits the reflection split 012 and 210.",
+      "quantifiers": "Every finite ternary word with the stated abelian-square property must admit some dihedral shuffle decomposition.",
+      "scope_and_credit": "The three authors suggest the restriction after Conjecture 2 in v2, §2.3, p. 7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca970719daa783590dbf3dd7b0d2ece6686daae3b0a2ffbf15ce2203c3b41563",
+  "repository": "lean4human/L4H-20261209-044908-3AF3-TernaryAbelianSquareDihedralShuffle",
+  "reviewer_operation": "site-review-aHVyeCRBh1jErpqBKe7o3LgKnE6eqESQNeP8-lVwDnY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2.1 gives the meaning of permutation similarity and the shuffle decomposition. Section 2.3 then specifies dihedral permutations and explicitly proposes studying its ternary conjecture for abelian squares. Equal multiplicities in the contiguous halves are equivalent to similarity under an arbitrary position permutation. Complementary filters enumerate every partition while retaining both subsequences' inherited order. The length checks force each part to have half the input length. The two modular formulas enumerate the desired positional symmetries, and the equalities express the original definition with either orientation. The final universal implication uses this domain and conclusion for every word in the proposed restriction. The frozen manuscript, publication translations, and Lean target agree with these clauses.",
+  "source_digest": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca",
+  "target_id": "proposition"
+}
