@@ -24,6 +24,30 @@
           "value": "这个子问考察，词的两个连续半段具有相同的字母计数时，能否将全部位置分成两条互为二面体变换的子序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word has the empty split, using the identity rotation and the vacuous comparison over Fin 0. At lengths one and two the formulas give the actions induced on those position sets. For positive n every dihedral residue is below n, so every letter comparison uses an in-range position.",
+        "correspondence": {
+          "conclusion": "There exists a partition of all word positions into two subsets of size n. A dihedral permutation of the resulting subsequence indices makes the two subsequences equal in one of the two orientations.",
+          "correspondence": "On zero-based indices, the rotation and reflection formulas give i ↦ i+k and i ↦ -i-k modulo n. As k varies they give every rotation and reflection. The two directions of the pointwise equalities implement the source definition of γ-similarity.",
+          "definitions": "Permutation similarity of the contiguous halves is equivalent to equal multiplicities, since equal-sized letter classes can be bijected independently. An increasing enumeration of positions, filtered by complementary Boolean assignments, gives the two subsequences.",
+          "hypotheses": "The word is a finite list on the three-letter alphabet. Its length is 2n and the number of occurrences of each letter in the first n entries equals the count in the last n entries.",
+          "reviewer": "site-review-aHVyeCRBh1jErpqBKe7o3LgKnE6eqESQNeP8-lVwDnY",
+          "scope": "This is the unnumbered abelian-square restriction of Conjecture 2. The target concerns the action on the n positions of a selected subsequence. The adjacent question about permuting all 2n positions of an even word has a separate scope.",
+          "source_statement": "Variations on Shuffle Squares, arXiv:2308.13882v2, §2.3, first paragraph after Conjecture 2, printed and PDF p. 7. The authors suggest studying the conjecture first for abelian squares. Section 2.1, pp. 3–4, defines permutation similarity and shuffle squares."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions for finite list operations, residues and dihedral groups. Its statement assumes neither the general conjecture nor any result about permutation covers.",
+        "domains": "Letters are in Fin 3, word positions are in Fin word.length, and subsequence indices are in Fin n. The dihedral constructors are parametrized by residues in ZMod n.",
+        "evidence": {
+          "audit_sha256": "f229200b64302c2c67d8e77a711bfb4086949e22cb189f1214c274a3c381c38d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca970719daa783590dbf3dd7b0d2ece6686daae3b0a2ffbf15ce2203c3b41563"
+        },
+        "nonvacuity": "Every word of the form UU satisfies the abelian-square hypothesis and its two copies give a split. The example 012210 also satisfies the hypothesis and its contiguous halves 012 and 210 admit a reflection.",
+        "preparer": "site-publication-a85b1c3d5b5b99ebcf8d0d1b13404c9f9d395300",
+        "reviewer": "site-review-aHVyeCRBh1jErpqBKe7o3LgKnE6eqESQNeP8-lVwDnY",
+        "source_sha256": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca",
+        "target_digest": "d85fb7f1c5302d107a62e3bf32667988aa30c85afded4e677c2bac28a8a6a1cc"
+      },
       "source": {
         "authors": [
           "Jarosław Grytczuk",
@@ -36,7 +60,7 @@
         "revision": "a85b1c3d5b5b99ebcf8d0d1b13404c9f9d395300",
         "sha256": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d85fb7f1c5302d107a62e3bf32667988aa30c85afded4e677c2bac28a8a6a1cc"
     }
   }
