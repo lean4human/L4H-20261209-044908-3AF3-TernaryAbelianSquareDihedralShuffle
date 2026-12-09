@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044908-3AF3-TernaryAbelianSquareDihedralShuffle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every ternary abelian square $W=UV$ admit a dihedral shuffle decomposition? More precisely, writing $n=|U|=|V|$, can the positions of $W$ always be partitioned into two sets of size $n$ such that the two subsequences read in their original order are related by a rotation or reflection of their $n$ positions?",
+          "title": "Dihedral shuffle decompositions of ternary abelian squares (Grytczuk–Pawlik–Pleszczyński)",
+          "value": "The question asks whether equality of letter counts in the two contiguous halves suffices to obtain a dihedral relation between two complementary subsequences."
+        },
+        "zh": {
+          "statement": "每个三元阿贝尔平方词 $W=UV$ 是否都有二面体交错分解？设 $n=|U|=|V|$。能否总将 $W$ 的全部位置分成各含 $n$ 个位置的两组，按原顺序读出两条子序列，使得对其中一条子序列的 $n$ 个位置作循环移位或反射即可得到另一条？",
+          "title": "三元阿贝尔平方词的二面体交错分解（Grytczuk–Pawlik–Pleszczyński）",
+          "value": "这个子问考察，词的两个连续半段具有相同的字母计数时，能否将全部位置分成两条互为二面体变换的子序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarosław Grytczuk",
+          "Bartłomiej Pawlik",
+          "Mariusz Pleszczyński"
+        ],
+        "locator": "§2.3, first paragraph after Conjecture 2, printed and PDF p. 7. “To adress Conjecture 2 one should perhaps start with proving it first for abelian squares, which already looks like a nontrivial task.”",
+        "path": "README.md",
+        "prior_credit": "Grytczuk, Pawlik and Pleszczyński proposed studying this restriction. TrureTuring's refutation of the general conjecture uses 00011022, whose contiguous halves are 0001 and 1022 and have different letter counts.",
+        "revision": "a85b1c3d5b5b99ebcf8d0d1b13404c9f9d395300",
+        "sha256": "7df82fed0011984aceb217701bf8ab896016186d7a24a2f78b5656f29c8e73ca"
+      },
+      "state": "preparing",
+      "target_digest": "d85fb7f1c5302d107a62e3bf32667988aa30c85afded4e677c2bac28a8a6a1cc"
+    }
+  }
 }
