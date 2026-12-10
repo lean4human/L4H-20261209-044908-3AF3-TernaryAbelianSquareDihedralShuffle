@@ -13,8 +13,6 @@ private theorem abelianWitness : IsAbelianSquare witness := by
 -- The finite certificate uses the method for the unrestricted even-word
 -- conjecture in TrureTuring's DihedralTernaryCounterexample at
 -- b1707ce5a6f742cff9670a1de413cdbc1ff84620, with a new abelian-square witness.
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
 private theorem noFiveSplit :
     ∀ side : Fin witness.length → Bool,
       let left := ((List.finRange witness.length).filter side).map witness.get
